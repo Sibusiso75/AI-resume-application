@@ -12,11 +12,19 @@ const authRoutes = require("./routes/authRoutes");
 const analysisRoutes = require("./routes/analysisRoutes");
 
 const app = express();
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://matchlens-amber.vercel.app",
+];
 
 // 1. CORS configuration
-app.use(cors({
-  origin: "http://localhost:5173",
-}));
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
+
 
 // 2. Body parsing middleware — MUST come before routes
 app.use(express.json({ limit: "10mb" }));
