@@ -36,7 +36,7 @@ const generateWithRetry = async (request, maxRetries = 3) => {
 const analyzeResume = async (resumeText, jobDescription) => {
   try {
     const response = await generateWithRetry({
-      model: "gemini-3.5-flash",
+      model: "gemini-3.6-flash",
       contents: `
 You are an expert ATS resume analyst and career advisor.
 
